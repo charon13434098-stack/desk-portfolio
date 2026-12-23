@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf6ed">
+<title>Desk Portfolio · Robin Lin (sample)</title>
+<meta name="description" content="An interactive desk portfolio template. Robin Lin and every project, number and employer here are fictional sample content.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/desk.webp" as="image">
+<link rel="stylesheet" href="site.css">
+<noscript><style>:root{--run:0px}.chime,.playgroup,.spot,.foot .sound,.clock,.scribble,.mode,.toy,.demo,.copy,.float-tools,.turn,.ledger-check{display:none!important}</style></noscript>
+<script src="desk-pose.js" defer></script>
+<script src="miso.js" defer></script>
+<script src="main.js" defer></script>
+<link rel="stylesheet" href="play.css">
+<script src="play.js" defer></script>
+<link rel="stylesheet" href="line.css">
+<script defer src="line.js"></script>
+<link rel="stylesheet" href="desk.css">
+<script defer src="hero.js"></script>
+<link rel="stylesheet" href="tour.css">
+<script defer src="tour.js"></script>
+<link rel="stylesheet" href="resume.css">
+<script src="resume.js" defer></script>
+<link rel="stylesheet" href="cjk.css">
+<link rel="stylesheet" href="work.css">
+<script src="work.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="upRight" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="paw" viewBox="0 0 32 32"><g fill="currentColor"><ellipse cx="5" cy="14" rx="3.4" ry="4.8" transform="rotate(-22 5 14)"/><ellipse cx="12" cy="7" rx="3.6" ry="5"/><ellipse cx="21" cy="7" rx="3.6" ry="5"/><ellipse cx="27" cy="14" rx="3.4" ry="4.8" transform="rotate(22 27 14)"/><path d="M7 23Q16 6 25 23C30 33 19 28 16 28S2 33 7 23"/></g></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19M4 13l8 8 8-8"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17" stroke-width="3.3"/></symbol>
+<symbol id="folder" viewBox="0 0 32 26"><path fill="currentColor" d="M0 2h2V0h11v2h2v2h15v2h2v18h-2v2H2v-2H0Z"/><path fill="#232620" d="M2 5h11v2H2zm8 7h2v4h-2zm10 0h2v4h-2zm-8 6h2v2h-2zm2 2h4v2h-4zm4-2h2v2h-2z"/></symbol>
+</defs></svg>
+<header>
+<a href="#home" class="brand" aria-label="Robin Lin, home"><img width="96" height="56" src="assets/mark.svg" alt=""></a>
+<nav aria-label="Portfolio"><a class="to-work" href="#work">Work <b>4</b></a><a href="#resume">Résumé</a><a class="ride" href="#journey">Journey</a><button class="skills-open">Skills</button><a href="#about">About</a></nav>
+<a class="contact" href="mailto:robin@example.com" aria-label="Get in touch by email">Get in touch <svg class="cv-envelope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><rect x="2.4" y="4.6" width="19.2" height="14.8" rx="2.5"/><path d="m3.8 6.5 8.2 6.1 8.2-6.1"/></svg><svg class="icon"><use href="#upRight"/></svg></a>
+</header>
+<main>
+<section id="home">
+<div id="journey"></div>
+<div class="room">
+<section id="line" aria-label="Career journey" hidden inert>
+ <canvas aria-hidden="true"></canvas>
+ <div class="rail-head">
+  <a href="#home" aria-label="Return to desk"><svg viewBox="0 0 32 32"><rect x="5" y="2" width="22" height="24" rx="5"/><path d="M5 16h22M12 6h8M7 31l5-5m13 5-5-5"/><circle cx="11" cy="21" r="1"/><circle cx="21" cy="21" r="1"/></svg> Harbor Express</a>
+  <button class="index-open">Skills index <span>＋</span></button><a href="#work">Work <span>↘</span></a>
+ </div>
+ <div class="rail-copy">
+  <div class="rail-meta"><b></b><span></span><div class="voice" role="group" aria-label="Story language"><button data-voice="en" aria-label="English">EN</button><button data-voice="zh" lang="zh" aria-label="中文">中</button><button data-voice="ja" lang="ja" aria-label="日本語">日</button></div></div>
+  <h2></h2><h3></h3><p></p>
+  <div class="rail-actions"><button class="notes-open">Field notes <span>↗</span></button><a></a></div>
+ </div>
+ <div class="rail-end">
+  <div><button class="previous" aria-label="Previous stop">←</button><span class="where"></span><button class="forward" aria-label="Next stop">→</button></div>
+  <div class="route"><div class="track"><i></i></div></div>
+  <div class="rail-tags"><span></span><small>Scroll or drag</small></div>
+ </div>
+</section>
+
+<div class="air" aria-hidden="true"><div class="wash"></div><div class="prints"></div><div class="drift"></div></div>
+<button class="chime" title="Ring for a new season" aria-label="Wind bell · change season">
+ <svg viewBox="0 0 88 285" fill="none" aria-hidden="true">
+  <defs>
+   <radialGradient id="glass" cx=".33" cy=".24" r=".79"><stop stop-color="#fffdf6" stop-opacity=".84"/><stop offset=".68" stop-color="#b4d4cc" stop-opacity=".31"/><stop offset=".9" stop-color="#76a99f" stop-opacity=".45"/><stop offset="1" stop-color="#fff9e9"/></radialGradient>
+   <linearGradient id="wood"><stop stop-color="#632217"/><stop offset=".32" stop-color="#ef5a2b"/><stop offset="1" stop-color="#992419"/></linearGradient>
+  </defs>
+  <path d="M44 0V143" stroke="#8e5840" stroke-width="1.4"/>
+  <rect x="40" y="68" width="8" height="10" rx="3" fill="url(#wood)"/>
+  <path d="M44 105v66" stroke="#993519" stroke-width="2"/>
+  <ellipse cx="44" cy="128" rx="32" ry="6" fill="#81aca6" fill-opacity=".42" stroke="#396354" stroke-width="1"/>
+  <path d="M12 128C-4 60 91 57 76 128Q44 138 12 128Z" fill="url(#glass)" stroke="#4d786c" stroke-width="1.3"/>
+  <path d="M20 107Q23 88 40 84M18 114v3" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M12 121Q37 130 76 121" stroke="#518f88" stroke-width="2"/>
+  <g fill="#cc4528"><path d="M25 107c4-11 18-11 21-3l10-7-2 10 5 6-14-4q-10 10-20-2Z"/><path d="M28 103q-5-11 10-6l-3 5m2 9q1 11 9 5l-5-6"/></g>
+  <circle cx="30" cy="105" r="1.4" fill="#34221a"/><circle cx="59" cy="92" r="2.8" stroke="#fffdf1" stroke-width="1.4"/>
+  <rect x="38" y="122" width="12" height="19" rx="6" fill="url(#wood)"/>
+  <g class="wish">
+   <path d="M44 139v22" stroke="#803d29" stroke-width="1.3"/>
+   <path d="M30 156h27q-4 45 7 103l-28 5q-10-70-6-108Z" fill="var(--wish,#ce4826)"/>
+   <path d="M34 159h19q-4 47 7 97l-21 4q-9-67-5-101Z" stroke="#ffebae" opacity=".55"/>
+   <circle cx="44" cy="162" r="2" fill="#ffe4ab"/>
+   <text x="45" y="198" fill="#ffefc8" font-size="19" font-family="DeskBrush" lang="ja" text-anchor="middle">春</text>
+   <path d="M48 220v17m-8-8h17m-14-6 11 12m-11 0 11-12" stroke="#ffd190" stroke-width="1.6"/>
+  </g>
+ </svg>
+ <span>Ring me</span>
+</button>
+<section class="moment" aria-label="On my desk" hidden>
+ <div class="moment-meta"></div><h2></h2><p></p>
+</section>
+<div class="pager" hidden><a class="story-cv" href="#resume">Résumé ↗</a><button aria-label="Previous story">←</button><span></span><button aria-label="Next story">→</button><button aria-label="Back to desk">×</button></div>
+<div class="trail" aria-hidden="true"></div>
+<div class="map" hidden aria-label="Desk controls"></div>
+<div class="sketch" hidden>
+ <canvas aria-label="Draw over the desk"></canvas>
+ <div class="pens"><button aria-label="Vermilion"></button><button aria-label="Jade"></button><button aria-label="Blue"></button><button aria-label="Saffron"></button><button class="undo" aria-label="Undo stroke">↶</button><button class="save">Save ↓</button><button class="end-ink" aria-label="Close pencils">×</button></div>
+</div>
+<div class="starlight" aria-hidden="true"></div>
+<div class="intro">
+<h1 aria-label="Robin Lin"><span class="given">Robin</span> <em>Lin</em><button type="button" class="seal" lang="zh" aria-label="林小满 · stamp">林小满</button></h1>
+<p class="seek"><span data-en="Looking for" data-zh="求职方向">Looking for</span> <button data-path="6" data-en="content design" data-zh="内容设计">content design</button> <span>&amp;</span> <button data-path="5" data-en="product research" data-zh="产品研究">product research</button> <span data-en="roles" data-zh="">roles</span></p>
+<p class="facts"><span data-en="Sample" data-zh="示例">Sample</span><i>·</i><span data-en="Harbor City" data-zh="海港城">Harbor City</span><i>·</i><span data-en="EN / ZH / JA" data-zh="英 / 中 / 日">EN / ZH / JA</span></p>
+</div>
+<div class="model">
+<div class="shadows"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<img src="assets/desk.webp" alt="A cartoon character sits on a stack of books beside a vintage computer. A ginger cat rests with its paws tucked on top of the monitor." class="poster" fetchpriority="high">
+<div class="notes" aria-hidden="true">
+<svg class="rays" viewBox="0 0 80 72" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M47 9q7 11 8 24M10 28q13 4 25 16M8 61q12-3 19-1" stroke-width="6"/></svg>
+<div class="miso-hint">Pet Miso!
+<svg viewBox="0 0 84 50"><path pathLength="1" d="M80 6c-6 15-24 17-27 7-3-13 20-10 8 6C49 34 21 24 6 43m1-11L5 44l13-2"/></svg></div>
+<div class="scribble">Peek inside!
+<svg viewBox="0 0 136 72"><path d="M128 6C121 46 65 56 57 33 52 16 82 20 68 44 56 62 24 62 7 52m15-7L6 52l10 13"/></svg></div>
+</div>
+</div>
+<div class="interact">
+ <a class="portrait" href="#about" aria-label="Chat with Robin"><span>Hi, I’m Robin!</span></a>
+ <button class="toy" aria-label="Pet Miso"></button>
+ <button class="spot tail" aria-label="Flick Miso’s tail"></button>
+ <button class="spot tea" aria-label="Pour tea"></button>
+ <button class="spot piano" aria-label="Play the keyboard"></button>
+ <button class="spot leaves" aria-label="Rustle the leaves"></button>
+ <button class="spot pencils" aria-label="Draw with a pencil" data-hint="Draw here"></button>
+ <button class="spot switch" aria-label="Computer power · toggle screen saver" data-hint="Power"></button>
+ <button class="spot drive" aria-label="Load another disk" data-hint="Swap disk"></button>
+ <button class="spot volumes" aria-label="Open a story"></button>
+ <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+</div>
+<canvas id="world" aria-hidden="true"></canvas>
+<a href="#work" class="crt" aria-label="Preview a project on my desk">
+<div class="mood" aria-hidden="true"><canvas width="64" height="36"></canvas><strong></strong></div><div class="boot"><svg viewBox="0 0 32 26" aria-hidden="true"><use href="#folder"/></svg>
+<span>My Work<b>_</b></span></div>
+<svg class="pointer" viewBox="0 0 16 20" aria-hidden="true"><path d="M1 1v15h2v-2h3v2h1v3h4v-3h-1v-2H9v-2h5v-2h-2V8h-2V6H8V4H6V2H4V1Z" stroke="#22251e" fill="#fff6d6" stroke-width="1.2"/></svg>
+<div class="bios" aria-hidden="true"><small>DESK OS &nbsp; / &nbsp; 01</small><hr><div>Reading disk<b>_</b></div><div class="meter"></div><small>04 files found</small></div>
+</a>
+<div class="skycat" aria-hidden="true"><svg viewBox="0 0 230 150"><path d="M39 83L42 25L80 47L114 47L147 22L154 90L125 119L69 119Z M155 90L185 98L206 67L193 54"/></svg></div>
+<div id="fx" aria-hidden="true"></div>
+<canvas id="pixels" aria-hidden="true"></canvas>
+<div class="linebox" hidden><svg><path/></svg><button class="yarn" aria-label="Drag the wool to Miso or press to toss" title="Drag me to Miso"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="#cb3e28"/><g stroke="#ffb18b" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M6 32Q10 12 35 6M9 37Q12 19 41 10M13 42Q17 25 45 15M17 45Q21 33 37 25M37 20Q33 35 47 32M31 23Q30 39 44 38M26 29Q24 42 40 43M21 36Q22 45 32 47M9 14L13 19M14 10L17 15M19 7L22 11"/></g></svg></button></div>
+<div class="foot">
+<button class="local mode" aria-label="Switch to evening light" aria-pressed="false" title="Change the light"><span class="clock"></span><span>Local</span> <time></time><svg viewBox="0 0 24 24" class="icon moon"><path d="M20 14a9 9 0 0 1-11-11A9 9 0 1 0 20 14Z"/></svg></button>
+<a class="explore" href="#work"><span><svg class="icon"><use href="#down"/></svg></span>Scroll through my story</a>
+<div class="playgroup"><button class="find" aria-label="Explore desk controls" aria-expanded="false"><svg viewBox="0 0 28 28"><circle cx="12" cy="12" r="8.5"/><path d="M18 18l7 7M12 8v8m-4-4h8"/></svg><span>Explore</span></button><button class="play" aria-expanded="false" aria-controls="club"><svg viewBox="0 0 32 32"><use href="#paw"/></svg>Play</button>
+<button class="sound" aria-pressed="false"><span><i></i><i></i><i></i><i></i><i></i></span>Sound <span class="setting">off</span></button></div>
+</div>
+<aside id="club" hidden aria-label="Miso’s desk">
+ <div class="prompt" role="status"></div>
+ <div class="dock"><button data-play="pet"><svg viewBox="0 0 32 32"><use href="#paw"/></svg>Pet</button>
+ <button data-play="yarn"><svg viewBox="0 0 32 32"><circle cx="13" cy="15" r="11"/><path d="M3 17Q6 7 17 5M5 22Q11 10 22 9M10 25L17 16Q21 24 29 21M18 12Q22 19 24 15"/></svg>Yarn</button>
+ <button data-play="keys"><svg viewBox="0 0 32 32"><path d="M5 4H27V28H5ZM12 4V28M20 4V28"/><path d="M12 5V17M20 5V17" stroke-width="5"/></svg>Piano</button>
+ <button data-play="tea"><svg viewBox="0 0 32 32"><path d="M4 11H23V20Q22 26 14 26Q4 26 4 19ZM23 13C32 11 32 21 23 21M2 29H26M9 7Q11 5 9 2M16 7Q18 5 16 2"/></svg>Tea</button>
+ <button data-play="stars"><svg viewBox="0 0 32 32"><path d="M13 3A13 13 0 1 0 29 19Q11 24 13 3ZM23 3L25 8L30 10L25 12L23 17L21 12L16 10L21 8Z"/></svg>Stars</button>
+ <button id="badge" aria-label="Stamp collection"><b>0/5</b>Pass</button>
+ <button class="exit" aria-label="Close play mode">×</button></div>
+ <div class="octave" hidden></div>
+</aside>
+<dialog id="souvenir"><button aria-label="Close pass">×</button><canvas width="900" height="570"></canvas><a download="Miso-Club.png">Save my pass ↓</a></dialog>
+</div>
+</section>
+<section id="work" aria-labelledby="work-title">
+ <div class="library">
+  <div class="eyebrow"><svg viewBox="0 0 32 26"><use href="#folder"/></svg> Robin’s desktop <span>/</span> 04 projects</div>
+  <h2 id="work-title">Selected <em>work</em></h2>
+  <div class="disks">
+   <a href="#community"><img width="702" height="724" src="assets/community.svg" alt=""><div><small>01</small><strong>Open Door</strong><svg class="icon"><use href="#upRight"/></svg></div><p>Side project</p></a>
+   <a href="#campaign"><img width="702" height="724" src="assets/campaign.svg" alt=""><div><small>02</small><strong>Night Lap</strong><svg class="icon"><use href="#upRight"/></svg></div><p>Content design</p></a>
+   <a href="#research"><img width="702" height="724" src="assets/research.svg" alt=""><div><small>03</small><strong>Paper Plane</strong><svg class="icon"><use href="#upRight"/></svg></div><p>Product research</p></a>
+   <a href="#archive"><img width="702" height="724" src="assets/archive.svg" alt=""><div><small>04</small><strong>Harbor Files</strong><svg class="icon"><use href="#upRight"/></svg></div><p>Archive research</p></a>
+  </div>
+  <div class="library-end"><a href="#home" class="return-desk">↑ Desk</a><a class="next" href="#community">Read all four <svg class="icon"><use href="#down"/></svg></a><a href="#resume">Résumé <svg class="icon"><use href="#down"/></svg></a></div>
+ </div>
+</section>
+<div class="chapters">
+<nav class="shelf" aria-label="Jump to a project"><a href="#work" aria-label="Project index"><svg viewBox="0 0 32 26"><use href="#folder"/></svg></a><a href="#community">Open Door</a><a href="#campaign">Night Lap</a><a href="#research">Paper Plane</a><a href="#archive">Harbor</a><a href="#resume">Résumé</a></nav>
+<article id="community" class="chapter">
+ <div class="copybook">
+  <div class="eyebrow">01 / Side project <span>2023 – present</span></div>
+  <h2>Open <em>Door</em><span class="cn" lang="zh">开门</span></h2>
+  <h3>What is this flat like in winter?</h3>
+  <p>A listing shows the windows. It won’t mention the draught. Open Door is an imaginary site where tenants leave notes for whoever rents the place next.</p>
+  <p>In a small building, one detail can give the writer away. This case shows how a sample project could explain its posting rules, its manual checks and a way to ask for removal.</p>
+  <div class="stats"><div><strong>60+</strong>sample notes, each checked by hand</div><div><strong>120+</strong>sample members</div><div><strong>480</strong>sample visits on the busiest day</div></div>
+  <a class="textlink" href="https://example.com" target="_blank" rel="noopener">Visit Open Door <svg class="icon"><use href="#upRight"/></svg></a>
+ </div>
+ <div class="demo review">
+  <div class="paper"><div class="paper-top"><svg viewBox="0 0 48 48"><path d="M8 44V22L24 6l16 16v22H30V28H18v16Z"/></svg> Open Door <small>NOTE  /  01</small></div>
+   <h4>Notes on a flat</h4>
+   <blockquote>“<mark>As the only cellist on the third floor,</mark> I can tell you the walls are thick. The kitchen gets cold in January, so ask about the heater first.”</blockquote>
+   <div class="review-status" aria-live="polite">Draft · one identifying detail</div>
+  </div>
+  <button class="paper-btn" aria-pressed="false">Hide identifying detail</button>
+  <small class="caption">Illustrative note · fictional text</small>
+ </div>
+ <section class="proof" aria-labelledby="community-proof">
+  <h4 id="community-proof">Two screens from the site</h4>
+  <div class="proof-shots">
+   <figure><a href="https://example.com" target="_blank" rel="noopener"><img src="assets/proof/community-home.svg" width="1280" height="820" loading="lazy" alt="Mock-up of the Open Door home page, with a search box and three notes"></a><figcaption><b>Home page.</b> Search by street first, then by building or area.</figcaption></figure>
+   <figure><a href="https://example.com" target="_blank" rel="noopener"><img src="assets/proof/community-rules.svg" width="1280" height="820" loading="lazy" alt="Mock-up of the posting rules, with a welcome list and a not-here list"></a><figcaption><b>Posting rules.</b> Heating, noise and repairs are welcome. Names and private messages are not.</figcaption></figure>
+  </div>
+  <p class="proof-note">Mock-ups drawn for this template. Replace them with your own screenshots.</p>
+ </section>
+</article>
+<article id="campaign" class="chapter">
+ <div class="copybook">
+  <div class="eyebrow">02 / Content design <span>Autumn 2024</span></div>
+  <h2>Night <em>Lap</em></h2>
+  <h3>What gets people to answer a post?</h3>
+  <p>Night Lap is a made-up cycling festival run by a made-up studio. The sample brief covers post planning, short copy and replies to riders.</p>
+  <p>Each group of readers gets its own opening line. In this story, a poster that unlocks for one evening starts the longest conversation of the season.</p>
+  <div class="stats"><div><strong>640</strong>sample comments on one post</div><div><strong>1st of 20</strong>sample posts by number of comments</div></div>
+  <a class="textlink" href="https://example.com" target="_blank" rel="noopener">See the campaign <svg class="icon"><use href="#upRight"/></svg></a>
+ </div>
+ <div class="demo race">
+  <div class="poster-frame">
+   <div class="art"><small>NIGHT LAP &nbsp; ✳ &nbsp; HARBOR</small><div class="speed">02</div><div class="checks"></div><div class="race-star"></div><strong>FINISH<br>LINE.</strong></div>
+   <div class="cover"><small>NIGHT LAP</small><b>02</b><span>wallpaper file</span><div class="bars"></div></div>
+  </div>
+  <button class="paper-btn" aria-pressed="false">Reveal wallpaper</button>
+  <small class="caption">Campaign concept · original demo artwork</small>
+ </div>
+ <section class="proof" aria-labelledby="campaign-proof">
+  <h4 id="campaign-proof">The most liked post isn’t the most discussed one</h4>
+  <div class="proof-cols">
+   <figure class="tally"><div class="posts" role="img" aria-label="20 posts, one highlighted"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption>One square per sample post. The red one is the poster unlock.</figcaption></figure>
+   <div>
+    <table><thead><tr><th scope="col">Post</th><th scope="col">Comments</th><th scope="col">Likes</th></tr></thead><tbody><tr><th scope="row">Poster unlock</th><td><b>640</b></td><td>900</td></tr><tr><th scope="row">Race recap video</th><td>210</td><td><b>1,500</b></td></tr></tbody></table>
+    <p>The recap is easy to like. The poster gives people something to say. A table like this lets a reader compare the two in one glance.</p>
+   </div>
+   <dl><div><dt>Commuters</dt><dd>Open with the route and the closing time.</dd></div><div><dt>Racers</dt><dd>Open with the start list.</dd></div><div><dt>Families</dt><dd>Open with the short loop and the food stalls.</dd></div><div><dt>Weekly routine</dt><dd>Plan on Monday, post on three days, read every reply on Friday.</dd></div></dl>
+  </div>
+  <p class="proof-note">Sample numbers for the demo.</p>
+ </section>
+</article>
+<article id="research" class="chapter">
+ <div class="copybook">
+  <div class="eyebrow">03 / Product research <span>Spring 2024</span></div>
+  <h2>Paper <em>Plane</em></h2>
+  <h3>Why do people leave before the first email?</h3>
+  <p>Paper Plane is an invented mail assistant. In the sample study, new users sign up and then leave at the step that asks for their inbox.</p>
+  <p>The interviews bring up two worries. Who can read my mail? Will the reply sound like me? A small test of two draft styles helps the team decide what to fix first.</p>
+  <div class="stats"><div><strong>+3 pts</strong>more concise drafts sent as written, in the sample test</div><div><strong>18</strong>sample interviews over two rounds</div></div>
+  <a class="textlink" href="mailto:robin@example.com?subject=Paper%20Plane%20research">Ask about the research <svg class="icon"><use href="#upRight"/></svg></a>
+ </div>
+ <div class="demo mail">
+  <div class="mailbox"><div class="mail-bar"><i></i><i></i><i></i><small>PAPER PLANE &nbsp; / &nbsp; DRAFT</small></div>
+  <div class="letter"><small>Subject</small> Friday’s review <hr><p aria-live="polite">Dear Alex,<br><br>Thank you for sending through the revised proposal. Would you be available to discuss it this Friday at 2 pm?<br><br>Kind regards,<br>Sam</p></div></div>
+  <div class="choices" aria-label="Draft tone"><button aria-pressed="true">Formal</button><button aria-pressed="false">Concise</button></div>
+  <small class="caption">Sample drafts · toggle to compare</small>
+ </div>
+ <section class="proof" aria-labelledby="research-proof">
+  <h4 id="research-proof">Two findings, two product changes</h4>
+  <div class="findings">
+   <div class="finding"><h5>Inbox access</h5><dl><div><dt>Signal</dt><dd>People register, then close the page when it asks for their mailbox.</dd></div><div><dt>Interviews</dt><dd>They want to know what the tool can read before they agree.</dd></div><div><dt>Change</dt><dd>Say what is read, what is stored and how to disconnect, on the same screen.</dd></div></dl></div>
+   <div class="finding"><h5>Draft tone</h5><dl><div><dt>First guess</dt><dd>A longer, politer draft feels safer.</dd></div><div><dt>Test</dt><dd>In the sample data, short drafts are sent as written a little more often.</dd></div><div><dt>Change</dt><dd>Start short and offer a longer version in one tap.</dd></div></dl></div>
+  </div>
+  <p class="proof-note">A fictional study, written to show the layout.</p>
+ </section>
+</article>
+<article id="archive" class="chapter">
+ <div class="copybook">
+  <div class="eyebrow">04 / Archive research <span>2022 – 2024</span></div>
+  <h2>Harbor <em>Files</em></h2>
+  <h3>The permit was signed. Was the lamp ever lit?</h3>
+  <p>Harbor Files follows the paperwork of an imaginary port. In one folder, a keeper asks to relight two lamps on the old pier. An inspector visits and the office signs a permit.</p>
+  <p>The permit shows that someone agreed. It doesn’t show that anyone climbed the ladder. Requests, approvals and results each need their own evidence.</p>
+  <div class="stats"><div><strong>800+</strong>sample postcards run through OCR</div><div><strong>About 85%</strong>sample accuracy, so a person checks every card</div></div>
+  <a class="textlink" href="#cv-archive">On my résumé <svg class="icon"><use href="#upRight"/></svg></a>
+ </div>
+ <div class="demo ledger">
+  <div class="dossier"><div class="dossier-top">Harbor <small>FILE  /  014</small></div>
+   <ol><li><b>Request</b><span>Relight two lamps on the old pier</span></li><li><b>Inspection</b><span>Ladder, glass and oil store checked</span></li><li><b>Permit</b><span>Repair approved, with a yearly fee</span></li><li class="outcome"><b>Outcome</b><span aria-live="polite">Repaired and shining?</span></li></ol>
+  </div>
+  <button class="paper-btn ledger-check" aria-pressed="false">Check the outcome</button>
+  <small class="caption">Fictional case for the demo</small>
+ </div>
+ <section class="proof" aria-labelledby="archive-proof">
+  <h4 id="archive-proof">The same questions, asked twice</h4>
+  <table class="method"><thead><tr><th scope="col">Question</th><th scope="col">In the archive</th><th scope="col">In user research</th></tr></thead><tbody>
+   <tr><th scope="row">What do they ask for?</th><td>Letter</td><td>Interview</td></tr>
+   <tr><th scope="row">What does someone else see?</th><td>Site visit</td><td>Usage data</td></tr>
+   <tr><th scope="row">What was agreed?</th><td>Permit</td><td>Product brief</td></tr>
+   <tr><th scope="row">Did it work?</th><td>Next year’s log</td><td>Follow-up test</td></tr></tbody></table>
+  <p>Use this table to compare any two ways of working. The first column holds the questions, and the other two hold short answers.</p>
+  <p class="proof-note">Every file in this case is invented.</p>
+ </section>
+</article>
+</div>
+
+<section id="resume" lang="en" aria-labelledby="cv-name" tabindex="-1">
+ <div class="cv-tools">
+  <a class="cv-home" href="#home"><img src="assets/mark.svg" alt="Robin Lin" width="62" height="36"> <span>↑ Desk</span></a>
+  <div class="cv-langs" role="group" aria-label="Résumé language"><button lang="en" aria-pressed="true">EN</button><button lang="zh-CN" aria-pressed="false">中文</button></div>
+  <button class="cv-pdf" aria-label="Print résumé or save as PDF"><span lang="en">Print / </span><span lang="zh-CN">打印 / </span>PDF <svg class="icon"><use href="#down"/></svg></button>
+  <i aria-hidden="true"></i>
+ </div>
+ <div class="cv-sheet">
+  <div class="cv-lead">
+   <div class="cv-intro">
+    <div class="cv-kicker"><svg class="icon"><use href="#star"/></svg> Résumé &nbsp; / &nbsp; Sample</div>
+    <h2 id="cv-name">Robin <em>Lin</em><span class="cv-seal" lang="zh">林小满</span></h2>
+    <p><span lang="en">Content design &amp; product research</span><span lang="zh-CN">内容设计与产品研究</span></p>
+    <a href="mailto:robin@example.com">robin@example.com <svg class="icon"><use href="#upRight"/></svg></a>
+   </div>
+   <button class="cv-stamp" aria-label="Flip the stamp to meet Miso" aria-pressed="false">
+    <span class="cv-pair">
+     <span class="cv-print"><span><img src="assets/stamp-person.webp" width="460" height="516" loading="lazy" alt=""></span><b>海港 &nbsp; HARBOR</b></span>
+     <span class="cv-print cv-cat"><span><img src="assets/stamp-cat.webp" width="560" height="406" loading="lazy" alt=""></span><b>味噌 &nbsp; MISO</b></span>
+    </span>
+    <svg class="cv-post" viewBox="0 0 225 120" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+     <path d="M221 29q-18-8-41 0t-41 0t-41 0M221 41q-18-8-41 0t-41 0t-41 0M221 53q-18-8-41 0t-41 0t-41 0M221 65q-18-8-41 0t-41 0t-41 0"/>
+     <circle cx="57" cy="60" r="52"/><circle cx="57" cy="60" r="46" stroke-width="1"/>
+     <path id="cv-arc" stroke="none" d="M21 61a36 36 0 1 1 72 0"/>
+     <text stroke="none" fill="currentColor" font-size="12" letter-spacing="2"><textPath href="#cv-arc" startOffset="50%" text-anchor="middle">HARBOR</textPath></text>
+     <path d="M15 46h84M15 74h84"/><text x="57" y="67" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">HARBOR</text>
+     <use href="#paw" x="46" y="77" width="22" height="22" stroke="none"/>
+    </svg>
+   </button>
+  </div>
+  <div class="cv-layout">
+   <nav class="cv-index" aria-label="Résumé sections">
+    <a href="#cv-experience"><small>01</small><span lang="en">Experience</span><span lang="zh-CN">工作经历</span></a>
+    <a href="#cv-projects"><small>02</small><span lang="en">Projects</span><span lang="zh-CN">独立项目</span></a>
+    <a href="#cv-skills"><small>03</small><span lang="en">Skills</span><span lang="zh-CN">专业技能</span></a>
+    <a href="#cv-education"><small>04</small><span lang="en">Education</span><span lang="zh-CN">教育背景</span></a>
+    <button class="cv-open" title="Expand or collapse all entries"><span lang="en">Expand all</span><span lang="zh-CN">全部展开</span></button>
+   </nav>
+   <div class="cv-sections">
+    <section id="cv-experience" class="cv-part" aria-labelledby="cv-title-experience">
+     <h3 id="cv-title-experience"><span lang="en">Experience</span><span lang="zh-CN">工作经历</span><span>.</span></h3>
+     <details id="cv-campaign" open>
+      <summary><span class="cv-entry">Northlight Studio <i>/</i> Night Lap</span><span class="cv-date">2024.09 – 2024.12</span><span class="cv-job"><span lang="en">Content Design Intern</span><span lang="zh-CN">内容设计实习生</span></span><span class="cv-result"><span lang="en">A poster that unlocked for one evening drew <b>640 comments</b>, the most of <b>20 sample posts</b>.</span><span lang="zh-CN">限时一晚的海报收到 <b>640 条评论</b>，在 <b>20 条</b>示例内容中最多。</span></span></summary>
+      <div class="cv-more"><ul><li><span lang="en">Planned the weekly posts and wrote short copy for riders, families and commuters.</span><span lang="zh-CN">安排每周内容，为骑手、家庭和通勤者撰写短文案。</span></li><li><span lang="en">Read every reply on Friday and changed the next opening line to match.</span><span lang="zh-CN">每周五读完全部回复，再调整下一篇的开头。</span></li></ul><a class="cv-case" href="#campaign"><span lang="en">View project</span><span lang="zh-CN">查看项目</span> ↗</a></div>
+     </details>
+     <details id="cv-research">
+      <summary><span class="cv-entry">Paper Plane</span><span class="cv-date">2024.03 – 2024.06</span><span class="cv-job"><span lang="en">Product Research Intern</span><span lang="zh-CN">产品研究实习生</span></span><span class="cv-result"><span lang="en">Ran <b>18 sample interviews</b> in two rounds to learn why people left before connecting their mail.</span><span lang="zh-CN">通过 <b>2 轮、18 人</b>的示例访谈，了解用户为什么没有连接邮箱。</span></span></summary>
+      <div class="cv-more"><ul><li><span lang="en">Put the sign-up numbers next to the interview notes and marked where the two agreed.</span><span lang="zh-CN">把注册数据和访谈笔记放在一起看，标出两边一致的地方。</span></li><li><span lang="en">Helped compare a long and a short draft. The short one was sent as written <b>3 points</b> more often in the sample data.</span><span lang="zh-CN">参与比较长短两种草稿。示例数据中，短稿原样发送的比例高出 <b>3 个百分点</b>。</span></li></ul><a class="cv-case" href="#research"><span lang="en">View project</span><span lang="zh-CN">查看项目</span> ↗</a></div>
+     </details>
+     <details id="cv-shop">
+      <summary><span class="cv-entry"><span lang="en">Corner Shelf, Riverport</span><span lang="zh-CN">河港街角书架</span></span><span class="cv-date">2020.08 – 2021.03</span><span class="cv-job"><span lang="en">Shop Assistant</span><span lang="zh-CN">店员</span></span><span class="cv-result"><span lang="en">Put together <b>two themed tables</b> and helped with <b>three evening talks</b>.</span><span lang="zh-CN">布置 <b>2 次主题书桌</b>，协助举办 <b>3 场夜间讲座</b>。</span></span></summary>
+      <div class="cv-more"><ul><li><span lang="en">Chose titles from sales notes and questions readers asked at the counter.</span><span lang="zh-CN">根据销售记录和读者在柜台的提问挑选图书。</span></li><li><span lang="en">Set up the room, welcomed guests and wrote a short review afterwards.</span><span lang="zh-CN">布置场地、接待来客，结束后写简短总结。</span></li></ul></div>
+     </details>
+     <details id="cv-press">
+      <summary><span class="cv-entry"><span lang="en">Foxglove Maps, Riverport</span><span lang="zh-CN">河港毛地黄地图社</span></span><span class="cv-date">2018.07 – 2020.07</span><span class="cv-job"><span lang="en">Assistant Editor</span><span lang="zh-CN">助理编辑</span></span><span class="cv-result"><span lang="en">Took <b>two pocket atlases</b> from first draft to print.</span><span lang="zh-CN">跟进<b>两本袖珍地图册</b>，从初稿到印刷。</span></span></summary>
+      <div class="cv-more"><ul><li><span lang="en">Checked place names, cleared picture rights and followed the proofs.</span><span lang="zh-CN">核对地名、处理图片授权并跟进校样。</span></li><li><span lang="en">Kept a shared list of corrections for the next edition.</span><span lang="zh-CN">为下一版整理共用的勘误表。</span></li></ul></div>
+     </details>
+    </section>
+    <section id="cv-projects" class="cv-part" aria-labelledby="cv-title-projects">
+     <h3 id="cv-title-projects"><span lang="en">Projects</span><span lang="zh-CN">独立项目</span><span>.</span></h3>
+     <details id="cv-community" open>
+      <summary><span class="cv-entry"><span lang="en">Open Door</span><span lang="zh-CN">开门 Open Door</span></span><span class="cv-date"><span lang="en">2023 – Present</span><span lang="zh-CN">2023 至今</span></span><span class="cv-job"><span lang="en">Founder · Notes from tenants</span><span lang="zh-CN">发起人 · 租客留言平台</span></span><span class="cv-result"><span lang="en">A sample site where tenants leave notes for the next person. It has <b>120+ members</b> and <b>60+ notes</b> in this story.</span><span lang="zh-CN">让租客给下一位住户留言的示例网站。故事中有 <b>120 余位成员</b>和 <b>60 余条留言</b>。</span></span></summary>
+      <div class="cv-more"><ul><li><span lang="en">Wrote the posting rules and drew the line between a useful detail and a private one.</span><span lang="zh-CN">制定发布规则，区分有用的细节和隐私。</span></li><li><span lang="en">Checked each note by hand and set up a way to ask for removal.</span><span lang="zh-CN">人工检查每条留言，并设置申请删除的入口。</span></li></ul><a class="cv-case" href="#community"><span lang="en">View project</span><span lang="zh-CN">查看项目</span> ↗</a></div>
+     </details>
+     <details id="cv-archive">
+      <summary><span class="cv-entry"><span lang="en">Postcard workspace</span><span lang="zh-CN">明信片整理台</span></span><span class="cv-date"><span lang="en">2022 – 2024</span><span lang="zh-CN">2022 – 2024</span></span><span class="cv-job"><span lang="en">Research workflow</span><span lang="zh-CN">研究工作流</span></span><span class="cv-result"><span lang="en">Tried OCR and structured notes on <b>800+ sample postcards</b>.</span><span lang="zh-CN">用 <b>800 余张示例明信片</b>测试文字识别和结构化笔记。</span></span></summary>
+      <div class="cv-more"><ul><li><span lang="en">Each card keeps its picture, the machine reading and the checked text side by side.</span><span lang="zh-CN">每张卡片并列保存图片、机器识读和核对后的文字。</span></li><li><span lang="en">Nothing enters the collection until a person has read it.</span><span lang="zh-CN">没有人读过的内容不会入库。</span></li></ul><a class="cv-case" href="#archive"><span lang="en">View project</span><span lang="zh-CN">查看项目</span> ↗</a></div>
+     </details>
+    </section>
+    <section id="cv-skills" class="cv-part" aria-labelledby="cv-title-skills">
+     <h3 id="cv-title-skills"><span lang="en">Skills</span><span lang="zh-CN">专业技能</span><span>.</span></h3>
+     <dl><div><dt><span lang="en">Languages</span><span lang="zh-CN">语言</span></dt><dd><span lang="en">English, Chinese and Japanese. The site ships with copy in all three.</span><span lang="zh-CN">英语、中文和日语。网站自带三种语言的文案。</span></dd></div><div><dt><span lang="en">Content</span><span lang="zh-CN">内容设计</span></dt><dd><span lang="en">Planning, short copy, community rules and simple reporting</span><span lang="zh-CN">选题安排、短文案、社区规则与简单的数据整理。</span></dd></div><div><dt><span lang="en">Product</span><span lang="zh-CN">产品研究</span></dt><dd><span lang="en">Interviews, sign-up analysis, briefs and small tests</span><span lang="zh-CN">访谈、注册流程分析、需求说明与小规模测试。</span></dd></div><div><dt><span lang="en">Research</span><span lang="zh-CN">档案研究</span></dt><dd><span lang="en">OCR checks, picture archives and hand-drawn maps</span><span lang="zh-CN">文字识别核对、图片档案与手绘地图。</span></dd></div><div><dt><span lang="en">Tools</span><span lang="zh-CN">工具</span></dt><dd><span lang="en">A spreadsheet, a notebook and a good pencil. List your own tools here.</span><span lang="zh-CN">表格、笔记本和一支好铅笔。在这里换成你自己的工具。</span></dd></div></dl>
+    </section>
+    <section id="cv-education" class="cv-part" aria-labelledby="cv-title-education">
+     <h3 id="cv-title-education"><span lang="en">Education</span><span lang="zh-CN">教育背景</span><span>.</span></h3>
+     <details id="cv-graduate" open>
+      <summary><span class="cv-entry"><span lang="en">Harbor University</span><span lang="zh-CN">海港大学</span></span><span class="cv-date">2022.09 – 2024.06</span><span class="cv-job"><span lang="en">MA in Design History</span><span lang="zh-CN">设计史硕士</span></span><span class="cv-result"><span lang="en">A sample thesis on how small ports kept their lights running, told through postcards.</span><span lang="zh-CN">示例论文，用明信片讲述小港口怎样维持灯火。</span></span></summary>
+      <div class="cv-more"><ul><li><span lang="en">Compared letters, photographs and logbooks, and drew a map of the piers.</span><span lang="zh-CN">对照信件、照片和航海日志，绘制码头地图。</span></li></ul></div>
+     </details>
+     <details id="cv-college">
+      <summary><span class="cv-entry"><span lang="en">Riverside College</span><span lang="zh-CN">河岸学院</span></span><span class="cv-date">2014.09 – 2018.06</span><span class="cv-job"><span lang="en">BA in Geography</span><span lang="zh-CN">地理学学士</span></span><span class="cv-result"><span lang="en">A sample project on footpaths between two villages.</span><span lang="zh-CN">示例课题，研究两座村庄之间的小路。</span></span></summary>
+      <div class="cv-more"><ul><li><span lang="en">Walked each route twice and recorded how people actually used it.</span><span lang="zh-CN">每条路走两遍，记录人们实际怎样使用。</span></li></ul></div>
+     </details>
+    </section>
+   </div>
+  </div>
+  <div class="cv-end"><a href="#home">↑ <span lang="en">Back to the desk</span><span lang="zh-CN">回到书桌</span></a><a href="#work"><span lang="en">Selected work</span><span lang="zh-CN">作品目录</span> ↗</a><a href="#about"><span lang="en">About me</span><span lang="zh-CN">关于我</span> ↗</a></div>
+ </div>
+</section>
+<section id="about">
+ <div class="profile">
+ <div class="about-copy"><div class="eyebrow"><svg class="icon"><use href="#star"/></svg> About me</div>
+ <h2>Hi, I’m <em>Robin.</em></h2>
+ <h3>I’m a sample person who lives inside this template, with a desk, a train and a ginger cat.</h3>
+ <p>In this story I studied geography, worked on maps and spent a while behind a shop counter. Now I write short copy and ask people how they use things.</p>
+ <p>None of it is real. Swap in your own name, projects and pictures, and keep whichever toys on the desk you like.</p>
+  <a class="textlink" href="#resume">Read my résumé <svg class="icon"><use href="#upRight"/></svg></a><button class="skills-open">Explore skills ↗</button></div>
+ <button class="postcard" aria-label="Flip Robin’s harbor postcard" aria-pressed="false">
+  <span class="front"><img width="800" height="600" src="assets/harbor.svg" alt="A sunset train passing a harbor city"><span>From the harbor <b>♡</b></span></span>
+  <span class="back"><span class="postdate">POST CARD &nbsp; / &nbsp; <span lang="ja">港町</span></span><span class="address">To you,<br>from my<br>desk</span><span class="msg">The train is late and the cat is asleep on the monitor. I have all afternoon to write to you.<br><br>With love,<br>Robin</span><span class="postmark" lang="ja">港町</span></span>
+  <span class="turn">Turn me over ↻</span>
+ </button></div>
+ <footer><div><small>Get in touch</small><a href="mailto:robin@example.com">robin@example.com <svg class="icon"><use href="#upRight"/></svg></a></div><button class="copy">Copy email</button><a href="#home" class="top">Back to top <svg class="icon"><use href="#down"/></svg></a></footer>
+ <p class="ai-note">The 3D character and cat were made with AI (Tencent Hunyuan 3D). <span lang="zh-CN">3D 人物和猫由 AI 生成（腾讯混元 3D）。</span></p>
+</section>
+<dialog id="files" aria-labelledby="file-title">
+ <div class="file-top"><span>DESK &nbsp; / &nbsp; PERSONAL ARCHIVE</span><button aria-label="Close archive">×</button></div>
+ <div class="file-body"></div>
+</dialog>
+<div class="float-tools"><a href="#home" aria-label="Back to the desk"><svg class="icon"><use href="#down"/></svg></a></div>
+</main>
+</body></html>

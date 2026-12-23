@@ -1,0 +1,60 @@
+/* Only CJK characters are in these subsets. Latin letters, digits and arrows
+   keep their existing faces even inside a bilingual line. */
+@font-face{font-family:DeskBrush;src:url(assets/fonts/DeskBrush.woff2) format('woff2');font-display:swap;unicode-range:U+3400-9FFF}
+@font-face{font-family:DeskTitle;src:url(assets/fonts/DeskTitle.woff2) format('woff2');font-display:swap;unicode-range:U+3000-30FF,U+3400-9FFF,U+F900-FAFF,U+FF01-FF65}
+@font-face{font-family:DeskKai;src:url(assets/fonts/DeskKai.woff2) format('woff2');font-display:swap;unicode-range:U+3000-30FF,U+3400-9FFF,U+F900-FAFF,U+FF01-FF65}
+@font-face{font-family:DeskMincho;src:url(assets/fonts/DeskMincho.woff2) format('woff2');font-display:swap;unicode-range:U+3000-30FF,U+3400-9FFF,U+F900-FAFF,U+FF01-FF65}
+
+/* Signatures, the wind bell, the red name seal and the stamp on the postcard. */
+.seal,.cv-seal{font-family:DeskBrush,serif;text-orientation:upright;font-size:.157em;line-height:1.02;letter-spacing:-.035em;padding:.13em .065em;border-width:.098em;top:21%}
+.cv-seal{font-size:.17em;top:16%}
+h1 .han{letter-spacing:.025em}
+.wish text{font-family:DeskBrush,serif}
+.postdate :lang(ja){font-family:DeskMincho,serif}
+.cv-print b{font-family:Mono,DeskBrush,monospace}
+
+/* A Japanese line has its own kanji forms, even when the code points overlap. */
+.moment:lang(zh) h2,.tour-page:lang(zh) h2{font-family:DeskTitle,DeskKai,serif;letter-spacing:.02em}
+.moment:lang(ja) h2{font-family:DeskMincho,serif;letter-spacing:.035em}
+.moment:lang(zh) p,.rail-copy p:lang(zh),.tour-page:lang(zh) p,.tour-bar,.tour-page:lang(zh) .tour-try,.tour-loc,.story-cv,.voice button:lang(zh){font-family:Sans,DeskKai,sans-serif}
+.moment:lang(ja) p,.rail-copy :is(h3,p):lang(ja),.voice button:lang(ja),.transcribe :lang(ja){font-family:Sans,DeskMincho,serif}
+.rail-copy h3:lang(zh){font-family:Sans,DeskTitle,DeskKai,serif}
+.moment:lang(zh) .moment-meta,.pager:lang(zh){font-family:Mono,DeskKai,monospace}
+.moment:lang(ja) .moment-meta,.pager:lang(ja){font-family:Mono,DeskMincho,monospace}
+#desk-tour:lang(zh) .tour-note{font-family:Hand,DeskKai,cursive}
+#desk-tour:lang(zh) .tour-note[data-effect="1"]{font-family:Sans,DeskKai,sans-serif}
+#desk-tour:lang(zh) .tour-page p{line-height:1.68;letter-spacing:.015em}
+.moment:is(:lang(ja),:lang(zh)) p{letter-spacing:.015em;line-height:1.5}
+
+/* Let English words inherit the original Latin family for each role. */
+#resume:lang(zh),.cv-langs button:lang(zh){font-family:Sans,DeskKai,Arial,sans-serif}
+#resume:lang(zh) .cv-date{font-family:Mono,DeskKai,monospace;letter-spacing:0}
+#resume:lang(zh) :is(.cv-entry,.cv-part dt){font-family:Sans,DeskTitle,DeskKai,serif;letter-spacing:.012em}
+#resume:lang(zh) .cv-part h3{letter-spacing:.04em}
+#resume:lang(zh) .cv-part h3>span:last-child{font-family:Display,serif}
+#resume:lang(zh) :is(.cv-intro p,.cv-index a){letter-spacing:.015em}
+#resume:lang(zh) :is(.cv-job,.cv-result,.cv-more,.cv-part dd){letter-spacing:.012em;line-height:1.73}
+#resume:lang(zh) :is(.cv-more,.cv-part dd){color:#41372f}
+#resume:lang(zh) .cv-job{margin-top:.34em}
+@media(max-width:650px){
+ .seal{font-size:.18em}
+ .cv-seal{font-size:.183em;left:calc(100% + .47em)}
+ #resume:lang(zh) .cv-index a{letter-spacing:0;font-size:clamp(12px,3.65vw,16px)}
+ #resume:lang(zh) :is(.cv-result,.cv-more,.cv-part dd){font-size:16px;line-height:1.65;letter-spacing:0}
+ #resume:lang(zh) .cv-entry{font-size:22px}
+ #resume:lang(zh) .cv-job{font-size:15px}
+ #desk-tour:lang(zh) .tour-page p{line-height:1.54}
+}
+@media(max-height:650px) and (max-aspect-ratio:88/100){
+ #desk-tour:lang(zh) .tour-page p{line-height:1.38}
+}
+@media print{
+ #resume:lang(zh) :is(.cv-job,.cv-result,.cv-more,.cv-part dd){font-size:10.5pt;line-height:1.39;letter-spacing:0}
+ #resume:lang(zh) .cv-entry{font-size:13pt}
+}
+.index-open span{font-family:Sans,DeskKai,sans-serif}
+/* Defer the reverse of the postcard until the reader can open About.
+   The default no-script layout still includes it. */
+@media (scripting:enabled){
+ html:not(.enhanced) #about:not(:target) .postdate{display:none}
+}

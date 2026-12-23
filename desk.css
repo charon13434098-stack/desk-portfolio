@@ -1,0 +1,145 @@
+/* The stage is entirely local to the pinned desk. Keep the route above it. */
+.air,.wash,.prints,.drift,.trail,.sketch,.map{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.air{opacity:var(--rest);isolation:isolate}
+.wash{background:radial-gradient(ellipse at var(--lamp,18%) 9%,#ffdea743,transparent 44%),linear-gradient(123deg,transparent 12%,#fffdf461 17%,transparent 22%,#ffffffe0 24%,transparent 35%);opacity:.46}
+.evening .wash{opacity:.055}
+.ink-sky .wash{opacity:.84}
+.prints{color:#bd593a;transition:opacity .4s}
+.prints svg{width:100%;height:100%;display:block}
+.evening .prints{opacity:.62}
+.drift i,.trail i{display:block;position:absolute;pointer-events:none}
+.drift i{animation:float-by var(--duration) linear var(--start) infinite}
+.drift i svg,.trail i svg{width:100%;height:100%;display:block}
+@keyframes float-by{
+ 0%{translate:0 -10svh;rotate:0deg;opacity:0}
+ 14%,78%{opacity:var(--strength,.8)}
+ 22%{translate:5vw 18svh;rotate:85deg}
+ 51%{translate:-3vw 49svh;rotate:211deg}
+ 73%{translate:6vw 74svh;rotate:143deg}
+ 100%{translate:-1vw 107svh;rotate:340deg;opacity:0}
+}
+.trail{z-index:4;opacity:var(--rest)}
+.chime{position:absolute;left:14.3%;top:0;width:clamp(58px,min(6.7vw,10svh),125px);opacity:var(--rest);transform-origin:50% 0;z-index:3;animation:pendulum 5.9s ease-in-out infinite alternate;touch-action:pan-y;cursor:grab;filter:drop-shadow(6px 9px 6px #672b1117)}
+.chime svg{width:100%;display:block;overflow:visible}
+.chime .wish{transform-origin:44px 139px;animation:pendulum 3.7s ease-in-out infinite alternate-reverse}
+.chime span{position:absolute;white-space:nowrap;left:67%;top:62%;font:clamp(18px,1.6vw,29px) Hand,cursive;rotate:-8deg;opacity:0;transition:opacity .24s}
+.chime:is(:hover,:focus-visible) span,.chime.rung span{opacity:1}
+.chime:active{cursor:grabbing}
+.chime.rung .wish{animation:ring 1.9s ease-out}
+@keyframes pendulum{from{rotate:-3deg}to{rotate:4deg}}
+@keyframes ring{0%{rotate:-38deg}22%{rotate:31deg}45%{rotate:-17deg}64%{rotate:12deg}85%{rotate:-7deg}100%{rotate:1deg}}
+h1 .given,h1 em{pointer-events:auto;cursor:pointer;touch-action:pan-y}
+h1 .glyph{display:inline-block;transform-origin:50% 90%;transition:transform .45s cubic-bezier(.2,.93,.27,1.6),color .3s}
+h1 .glyph:hover{color:var(--red);transform:translateY(-.076em) rotate(-5deg)}
+h1 .glyph:has(+.glyph:hover),h1 .glyph:hover+.glyph{transform:translateY(-.026em) rotate(3deg)}
+h1 .han{font:.82em DeskBrush,serif;letter-spacing:.075em}
+h1 .han .glyph{line-height:1.25}
+h1:has(.han) em{display:none}
+.pencils{left:78%;top:37%;height:31%;width:8%}
+.switch{left:48%;top:65.5%;height:9.5%;width:6%}
+.drive{left:58%;top:69%;height:8%;width:11%}
+.drive:before,.switch:before{font-size:clamp(14px,1.7cqw,22px)}
+.find{gap:.4em;white-space:nowrap}
+.find svg{width:1.35em;height:1.35em;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.find:is(:hover,[aria-expanded=true]){color:var(--red)}
+.browsing .explore,.playing .find,.browsing .intro,.browsing .notes,.browsing .spot:before,.browsing .portrait span,.browsing .toy>span,.inking .foot .explore,.mapped .notes,.mapped .spot:before,.mapped .portrait span{visibility:hidden}
+.moment{position:absolute;text-align:center;top:11.65svh;width:100%;z-index:2;pointer-events:none;opacity:var(--rest)}
+.moment h2{font-size:min(10.7svh,8.6vw);margin:.35svh auto 1.3svh;line-height:1.05;white-space:nowrap}
+.moment h2[lang=zh],.moment h2[lang=ja]{font-family:DeskTitle,serif;font-size:min(9svh,7.5vw);line-height:1.28;letter-spacing:-.04em}
+.moment h2 em{color:var(--accent,var(--red))}
+.evening .moment h2 em{color:#ffac7b}
+.moment p{font:clamp(15px,min(1.42vw,2.08svh),24px)/1.36 Sans;letter-spacing:-.015em}
+.moment-meta,.pager{font:clamp(12px,.99vw,18px) Mono,monospace;letter-spacing:.055em;text-transform:uppercase}
+.moment-meta{display:flex;align-items:center;gap:.75em;justify-content:center}
+.moment-meta:before,.moment-meta:after{content:'✳';color:var(--red)}
+.pager:not([hidden]){display:flex}
+.pager{align-items:center;gap:1em;position:absolute;bottom:4svh;left:50%;translate:-50% 0;z-index:6;white-space:nowrap;opacity:var(--rest)}
+.pager button{font:20px/1 Sans;letter-spacing:0;border:1px solid #a1917d;width:2em;height:2em;border-radius:50%;transition:.2s}
+.pager button:last-child{border-color:transparent}
+.pager button:hover{background:var(--ink);color:var(--paper)}
+.mapped .find span{color:var(--red)}
+.map{z-index:5;opacity:var(--rest)}
+.map button{position:absolute;display:flex;align-items:center;gap:.45em;translate:-50% -50%;font:clamp(17px,min(2.1vw,3svh),32px)/1 Hand,cursive;white-space:nowrap;pointer-events:auto;background:#fff7e1;color:#30251e;box-shadow:0 2px 0 #56362225,0 6px 23px #39170025;padding:.28em .58em .36em;border-radius:4px;rotate:var(--tilt)}
+.map button:before{content:'';width:.36em;height:.36em;border-radius:50%;background:#c44029}
+.map button:hover{rotate:0deg;scale:1.06}
+.map button:after{content:'';position:absolute;left:50%;top:100%;width:1px;height:var(--stem);background:#c14936;pointer-events:none}
+.map button.up:after{top:auto;bottom:100%}
+.map button:is(:focus-visible,:hover){color:#b53723}
+.mapped .map button{animation:label-in .4s both var(--ease)}
+@keyframes label-in{from{opacity:0}}
+.sketch{z-index:8;pointer-events:auto}
+.sketch canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.pens{display:flex;align-items:center;position:absolute;left:50%;bottom:3.5%;translate:-50% 0;padding:9px 14px;gap:12px;background:#fff9eb;box-shadow:0 5px 30px #51230f30;border-radius:80px;color:#211d17}
+.pens button{height:32px;min-width:32px;line-height:1;border-radius:32px;white-space:nowrap;font-size:21px}
+.pens button[aria-pressed=true]{box-shadow:0 0 0 2px #fff9eb,0 0 0 3px currentColor}
+.pens .save{font:15px Sans}.pens .undo:disabled{opacity:.35}
+.inking .scribble,.inking .rays,.inking .toy>span{visibility:hidden}
+.inking .pens{bottom:5svh}
+.crt .nap{position:absolute;inset:0;background:#15231f;display:none}
+.crt.saving .nap{display:block}
+.crt.saving :is(.boot,.mood){display:none}
+.nap svg{width:122px;position:absolute;fill:#f9daa0;animation:ricochet 9s linear infinite}
+.nap small{position:absolute;bottom:6%;width:100%;text-align:center;font:32px Mono}
+@keyframes ricochet{0%,100%{left:3%;top:40%}20%{left:44%;top:3%}36%{left:75%;top:35%}54%{left:41%;top:59%}73%{left:3%;top:20%}82%{left:23%;top:3%}}
+#home .offdesk .chime,.offdesk h1 :is(em,.given){pointer-events:none}
+.offdesk :is(.chime,.air,.chime .wish,.drift i){animation-play-state:paused}
+@media(max-width:1100px){.find span{display:none}.playgroup{gap:1em}.chime{left:13%}}
+@media(max-aspect-ratio:4/5),(max-width:700px) and (orientation:portrait){
+ .chime{width:clamp(32px,9vw,59px);left:3%;top:6.8svh;z-index:2}
+ .chime span{font-size:17px;top:19%;left:95%}
+ .chime svg{clip-path:inset(15% -20% -30%)}
+ .moment{top:15.2svh}
+ .moment h2{font-size:min(13.5vw,8.5svh);margin:1.5svh auto 1.8svh}
+ .moment h2[lang=ja],.moment h2[lang=zh]{font-size:min(10vw,7svh)}
+ .moment p{margin:auto;width:89vw;font-size:clamp(14px,3.8vw,23px)}
+ .moment-meta{font-size:11px}
+ .pager{bottom:9.2svh;gap:.8em}.pager button{font-size:18px}
+ .map button{font-size:clamp(15px,3.5vw,25px);border-radius:1em;padding:.37em .55em}
+ .map button:after{display:none}
+ .pens{gap:9px;padding:8px 12px}
+ .pens button{height:29px;min-width:29px}
+ .inking .pens{bottom:9svh}
+ .switch{width:8%;height:10%;left:46%}
+ .playgroup .find{display:flex;width:24px;height:32px;justify-content:center}
+ .find svg{width:1.7em;height:1.7em}
+ .playing .playgroup .find{display:none}
+}
+@media(max-width:420px){
+ .pencils{left:78%;width:5%}
+ .local time{display:none}
+ .foot .explore{font-size:13px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .chime{width:9svh;left:14.5%}.chime span{font-size:13px}
+ .moment{top:12svh}.moment-meta,.pager{font-size:10px}.moment h2{font-size:10svh;margin-bottom:1svh}.moment p{font-size:3.2svh}
+ .pager{bottom:1svh;gap:8px}.pager button{font-size:14px}
+ .map button{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.drift i{top:var(--height)}.nap svg{top:30%;left:38%}}
+.cup-cloud{width:clamp(42px,5.7vw,110px);transform:translate(-50%,-100%);filter:blur(1px) drop-shadow(0 0 3px #e27328)}
+.mapped .explore{visibility:hidden}
+.mapped .chime span{visibility:hidden}
+.inking .foot{visibility:hidden}
+.inking header{pointer-events:none}
+@media(max-width:700px) and (orientation:portrait){
+ .chime{left:1.8%;width:min(8vw,4svh);top:7svh}
+ .chime span{top:20%}
+}
+/* A stable touch target around a swinging glass bell. */
+.chime{animation:none}
+.chime svg{transform-origin:50% 0;animation:pendulum 5.9s ease-in-out infinite alternate}
+.offdesk .chime svg{animation-play-state:paused}
+@media(max-aspect-ratio:4/5),(max-width:700px) and (orientation:portrait){
+ .chime{top:6.4svh;left:1%;width:44px;display:grid;justify-items:center}
+ .chime svg{width:min(8.6vw,4.2svh);clip-path:none}
+ .chime span{left:90%;top:23%;font-size:16px}
+}
+/* Fade labels and controls in place. No moving hit regions on touch screens. */
+#club:not([hidden]){animation:label-in .26s ease-out}
+.evening h1 .glyph,.evening .foot .play{color:var(--ink)}
+.evening h1 .glyph:hover,.evening .foot .play:hover{color:var(--red)}
+.chime span{left:92%}
+@media(hover:none){.chime:hover:not(.rung) span{opacity:0}}
+/* Keep foreground and sky in sync even on a software compositor. */
+.cpu :is(header,.room,.starlight,.brand img,.contact,.play,.glyph,#world,.poster){transition:none}
+.evening .drift{opacity:.7}

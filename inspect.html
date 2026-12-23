@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模型检查 · Model study</title>
+<link rel="icon" href="assets/mark.svg">
+<style>
+@font-face{font-family:Display;src:url(assets/fonts/Display-Regular.woff2)}
+@font-face{font-family:Mono;src:url(assets/fonts/Mono.woff2)}
+*{box-sizing:border-box}body{margin:0;color:#312a24;background:#fbf5e9;font:14px DeskKai,system-ui,sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:450px}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 4vw}
+header{border-bottom:1px solid #3023192b}header b{font:32px Display}header small,a{font:12px Mono,DeskKai;color:inherit}a{text-underline-offset:4px}header small{margin-left:18px;color:#bc4625}
+nav{justify-content:center;gap:7px;flex-wrap:wrap;padding:15px}
+button{font:inherit;cursor:pointer;border-radius:40px;border:1px solid #312a2436;background:none;color:inherit;padding:.52em 1.05em}
+button:hover{border-color:currentColor}button[aria-pressed=true]{background:#302922;color:#fcf5e9}
+main{background:radial-gradient(#6a483b24 .7px,transparent .9px) center / 18px 18px;position:relative;flex:1;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+#status{position:absolute;left:4vw;bottom:10px;color:#8c3d24;font:12px Mono,DeskKai;pointer-events:none}
+footer{border-top:1px solid #3023192b;flex-wrap:wrap}label{display:flex;align-items:center;gap:9px}input{accent-color:#bc4625;width:11vw}footer span{color:#76685d;font-size:13px}
+@media(max-width:690px){header small{display:none}nav,footer{font-size:12px;gap:6px}nav{display:grid;grid-template-columns:repeat(3,1fr);padding:10px 6px}button{padding:.5em .8em}header b{font-size:26px}footer span{width:100%;font-size:12px;margin-bottom:8px}input{width:14vw}}
+</style>
+<link rel="stylesheet" href="cjk.css">
+<header><div><b>Desk</b><small>MODEL STUDY</small></div><a href="index.html">作品集 ↗</a></header>
+<nav aria-label="模型分组"></nav>
+<main><canvas aria-label="拖动旋转。键盘方向键调整视角。" tabindex="0"></canvas><div id="status">正在解码本地模型…</div></main>
+<footer><span>拖动旋转，方向键微调。人物和猫由 AI 生成（腾讯混元 3D）。</span><label>缩放<input id="scale" type="range" min="65" max="220" value="100" step="1"></label><label>摆尾<input id="swing" type="range" min="-115" max="435" value="0"></label><label>抬头伸爪<input id="awake" type="range" min="0" max="100" value="0"></label><button id="reset">重置</button></footer>
+<script src="miso.js"></script>
+<script src="assets/desk.js"></script>
+<script>
+const $=id=>document.getElementById(id),statusLine=$('status'),canvas=document.querySelector('canvas');
+async function run(){
+ const gl=canvas.getContext('webgl2',{antialias:true,alpha:true});
+ if(!gl||!window.DecompressionStream)throw Error('请使用支持 WebGL 2 和 gzip 解码的浏览器');
+ const bytes=Uint8Array.from(atob(window.positions),ch=>ch.charCodeAt(0));window.positions=null;
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+ const data=await new Response(stream).arrayBuffer();
+ const source=new Uint16Array(data);
+ let pos=0;
+ for(const [nv,ni] of window.deskMesh){
+  const interleaved=new Int16Array(nv*3);
+  for(let axis=0;axis<3;axis++){
+   let value=0;
+   for(let j=0;j<nv;j++)interleaved[j*3+axis]=value+=source[pos+axis*nv+j];
+  }
+  source.set(interleaved,pos);pos+=nv*3;
+  let index=0;
+  for(let j=0;j<ni;j++){index+=source[pos];source[pos++]=index}
+ }
+
+ const program=gl.createProgram();
+ function shader(type,text){
+  const s=gl.createShader(type);gl.shaderSource(s,'#version 300 es\n'+text);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(program,s);
+ }
+ shader(gl.VERTEX_SHADER,`
+ precision highp float;
+ layout(location=0) in vec3 position;
+ uniform vec3 pivot,ax,ay,az;
+ uniform vec2 ratio;
+ uniform int part,groupView;
+ uniform float tail,wake;
+ out vec3 loc;
+ ${window.misoSkin}
+ void main(){
+   vec3 p=position/18000.;
+   if(groupView==5&&part==5&&p.x<.77){loc=vec3(0.);gl_Position=vec4(-3.,0.,0.,1.);return;}
+   if(part==6)p=moveMiso(p,vec4(wake,wake,-wake,wake),vec4(0.,wake,1.,0.),vec4(0.,tail,0.,0.));
+   vec3 w=p-pivot;
+   loc=vec3(dot(w,ax),dot(w,ay),dot(w,az));
+   gl_Position=vec4(loc.xy*ratio,-loc.z*.33,1.);
+ }`);
+ shader(gl.FRAGMENT_SHADER,`
+ precision highp float;
+ in vec3 loc;
+ uniform vec3 albedo;
+ out vec4 frag;
+ void main(){
+   vec3 n=normalize(cross(dFdx(loc),dFdy(loc)));
+   float key=dot(n,normalize(vec3(-.55,.84,.54)));
+   float rim=pow(1.-abs(n.z),3.);
+   frag=vec4(albedo*(.76+.34*key)+rim*.07+vec3(.07)*max(n.y,0.),1.);
+ }`);
+ gl.linkProgram(program);gl.useProgram(program);gl.enable(gl.DEPTH_TEST);
+ const uniform=name=>gl.getUniformLocation(program,name);
+ let offset=0;
+ function buffer(target,size){
+  const b=gl.createBuffer();gl.bindBuffer(target,b);gl.bufferData(target,new Uint8Array(data,offset,size),gl.STATIC_DRAW);offset+=size;
+ }
+ const parts=window.deskMesh.map(([nv,ni])=>{
+  const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+  buffer(gl.ARRAY_BUFFER,nv*6);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.SHORT,false,0,0);
+  buffer(gl.ELEMENT_ARRAY_BUFFER,ni*(nv>65535?4:2));
+  return {vao,count:ni,type:nv>65535?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT};
+ });
+
+ const palette=['dd6940','428881','789543','dbb888','87715b','ae4030','ce5723','fc993b','ffb056','ffdab5','ffdab5','ef8b4a','ef8b4a'].map(c=>c.match(/../g).map(x=>parseInt(x,16)/255));
+ const views=[
+ ['全景','0123456',[-.06,-.07,.56],2.94,1.51,.25,.24],
+ ['坐姿与书','01',[-.47,-.14,.57],1.62,1.4,1.21,.1],
+ ['猫与机壳','36',[.385,.095,.58],1.5,1.31,.61,.14],
+ ['书与绿植','12',[-.74,0,.39],1.67,1.19,-.44,.56],
+ ['键盘走线','345',[.58,-.08,.46],1.72,1.52,1.32,1.02],
+ ['杯与笔筒','5',[.966,.001,.285],1.03,.93,.22,.33]];
+ let mode=0,yaw,pitch;
+ function draw(){
+  const w=canvas.width,h=canvas.height;
+  const [name,mask,pivot,sx,sy]=views[mode],k=2*Math.min(w/sx,h/sy)*$('scale').value/100;
+  const c=Math.cos(yaw),s=Math.sin(yaw),b=Math.sin(pitch),a=Math.cos(pitch);
+  gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniform1i(uniform('groupView'),mode);gl.uniform3fv(uniform('pivot'),pivot);gl.uniform3f(uniform('ax'),c,s,0);gl.uniform3f(uniform('ay'),-s*b,c*b,a);gl.uniform3f(uniform('az'),s*a,-c*a,b);
+  gl.uniform2f(uniform('ratio'),k/w,k/h);gl.uniform1f(uniform('wake'),$('awake').value/100);gl.uniform1f(uniform('tail'),$('swing').value/1000);
+  for(const i of [...mask].map(Number)){
+    gl.uniform1i(uniform('part'),i);gl.uniform3fv(uniform('albedo'),palette[i]);gl.bindVertexArray(parts[i].vao);gl.drawElements(gl.TRIANGLES,parts[i].count,gl.UNSIGNED_SHORT,0);
+  }
+  statusLine.textContent='0'+(mode+1)+' / 06　'+Math.round(yaw*180/Math.PI)%360+'°　'+Math.round(pitch*180/Math.PI)+'°';
+ }
+ function select(i){
+  mode=i;[yaw,pitch]=views[i].slice(5);
+  document.querySelectorAll('nav button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+  $('scale').value=100;$('swing').value=0;$('awake').value=0;$('awake').disabled=$('swing').disabled=!views[i][1].includes('6');draw()
+ }
+ views.forEach(([name],i)=>{const el=document.createElement('button');el.textContent=name;el.onclick=()=>select(i);document.querySelector('nav').append(el)});
+ function size(){const d=Math.min(devicePixelRatio,2);canvas.width=canvas.clientWidth*d;canvas.height=canvas.clientHeight*d;draw()}
+ select(0);size();new ResizeObserver(size).observe(canvas);
+ $('reset').onclick=()=>select(mode);$('scale').oninput=$('swing').oninput=$('awake').oninput=draw;
+ let start;
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY,yaw,pitch]};
+ canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)&&start){yaw=start[2]-(e.clientX-start[0])*.009;pitch=Math.max(-1.57,Math.min(1.57,start[3]+(e.clientY-start[1])*.009));draw()}};
+ canvas.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();yaw+=.04*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));pitch+=.04*((e.key==='ArrowUp')-(e.key==='ArrowDown'));draw()};
+}
+run().catch(e=>statusLine.textContent=e.message);
+</script>
+</html>

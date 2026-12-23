@@ -1,0 +1,15 @@
+Offline Chinese and Japanese fonts for this portfolio template
+
+Each WOFF2 file is a renamed, character-subsetted static instance of a Noto CJK
+variable font (SIL Open Font License 1.1, notices in the LICENSE files).
+The website makes no font requests to these addresses.
+
+DeskBrush.woff2   Noto Serif SC, wght 700   NotoSerifSC-VF.ttf
+DeskTitle.woff2   Noto Serif SC, wght 600   NotoSerifSC-VF.ttf
+DeskKai.woff2     Noto Sans SC, wght 400    NotoSansSC-VF.ttf
+DeskMincho.woff2  Noto Serif JP, wght 500   NotoSerifJP-VF.ttf
+
+https://github.com/notofonts/noto-cjk/tree/main/Serif/Variable/TTF/Subset
+https://github.com/notofonts/noto-cjk/tree/main/Sans/Variable/TTF/Subset
+
+The Latin fonts are unchanged. See LICENSE-Noto.txt and LICENSE-Caveat.txt.

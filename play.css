@@ -1,0 +1,111 @@
+/* A little play tray occupies the footer only when opened. */
+.playgroup{gap:1.5em}.playgroup button{display:flex;align-items:center}
+.play{gap:.48em;transition:color .2s}.play svg{width:1.42em;color:var(--red);transform:rotate(-14deg);transition:transform .22s}
+.play:is(:hover,:focus-visible){color:var(--red)}.play:hover svg{transform:rotate(12deg) scale(1.24)}
+.seal{pointer-events:auto}.seal:hover{transform:rotate(-4deg)}
+.spot{position:absolute;pointer-events:auto;border-radius:40%}
+.toy{top:2.7%;left:53.7%;height:21.7%;width:14.4%;cursor:grab;touch-action:pan-y}
+.toy:active,.tail:active,.yarn:active{cursor:grabbing}
+.toy>span{top:13%;left:-13%}.toy.alert>span{opacity:0;animation:none}
+.tail{left:65%;top:15.8%;width:5.6%;height:8.6%;min-width:28px;min-height:28px;touch-action:pan-y;cursor:grab}
+.tea{left:76.8%;top:68%;width:11%;height:21%}
+.leaves{left:7%;top:24%;width:17%;height:44%}
+.volumes{left:17.5%;top:61%;width:21%;height:24%}
+.piano{left:49%;top:80%;width:24%;height:12%}
+.spot:before{content:attr(data-hint);position:absolute;left:50%;bottom:95%;transform:translate(-50%,5px) rotate(-5deg);border-radius:2em;background:var(--ink);color:var(--paper);font:clamp(17px,2.1cqw,30px)/1.15 Hand,cursive;white-space:nowrap;padding:.12em .62em .21em;opacity:0;transition:.23s;pointer-events:none}
+.spot:is(:focus-visible,:hover):before{opacity:1;transform:translate(-50%,0) rotate(-5deg)}
+.tea:before{left:36%}.leaves:before{left:75%}
+@media(hover:none){.spot:before{display:none}}
+.mood{display:none;position:absolute;inset:0;place-content:center;justify-items:center;gap:20px;text-align:center;pointer-events:none}
+.mood canvas{width:390px;image-rendering:pixelated}
+.mood strong{font:bold 48px monospace;white-space:pre;line-height:1.15;color:var(--gold)}
+.crt.show .mood{display:grid;animation:crt-on .19s steps(4)}.crt.show .boot{display:none}
+@keyframes crt-on{from{transform:scaleY(.1);opacity:.4}}
+#club{position:absolute;z-index:7;left:50%;bottom:clamp(12px,2.3svh,30px);transform:translateX(-50%);text-align:center;max-width:96%;color:#321e18}
+#club[hidden],.octave[hidden],.linebox[hidden]{display:none}
+#club:not([hidden]){animation:tray-in .34s var(--ease)}
+@keyframes tray-in{from{opacity:0;translate:0 18px}}
+.dock,.octave{position:relative;display:flex;align-items:center;justify-content:center;background:#fff9ea;border:1px solid #472e2038;box-shadow:0 5px 0 #d4be9e,0 12px 26px #421c111c;border-radius:22px;padding:6px;gap:3px}
+.dock button{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;min-height:56px;width:clamp(46px,5vw,72px);font:600 12px/1 Sans,sans-serif;border-radius:15px;transition:background .17s,transform .17s}
+.dock button:is(:hover,[aria-pressed=true]){background:#f7e7c9;transform:translateY(-2px)}
+.dock button[data-play].stamped:after{content:"✓";position:absolute;right:4px;top:2px;font:bold 11px Sans;color:white;background:#407269;border-radius:50%;width:15px;line-height:15px}
+.dock button svg{width:24px;height:24px;color:#c44626;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dock b{font:bold 17px/24px Mono,monospace;color:#af3c25}
+.dock .exit{width:32px;font-size:24px;font-weight:400}
+#badge{background:#29261f;color:#fff4d7}#badge b{color:#ffd990}
+#badge.complete{background:#b5341e}
+.prompt{display:inline-block;border-radius:14px;padding:6px 14px;margin-bottom:8px;background:#29261f;color:#fff6df;box-shadow:0 4px 14px #482c2019;font:14px/1.25 Sans;white-space:nowrap}
+.octave{margin:10px auto 0;gap:2px;border-radius:14px;padding:5px;box-shadow:0 4px 0 #c4a574}
+.octave button{font:15px Mono;flex:1;height:44px;border-radius:7px;box-shadow:inset 0 -4px #42240c24;background:#f5e5c9}
+.octave button.down{background:#e55530;color:white;transform:translateY(2px)}
+.playing .explore{visibility:hidden}.playing .play{color:var(--red)}
+.playing .spot:before{display:none}
+.skycat{pointer-events:none;position:absolute;right:5%;width:min(17vw,25vh);top:13%;opacity:0;transform:rotate(9deg);color:#ffe49d;filter:drop-shadow(0 0 6px #ffc13d80);transition:opacity .5s}
+.skycat svg{width:100%;overflow:visible}.skycat path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-dasharray:650;stroke-dashoffset:650}
+.skycat .spark{fill:#fff6db}.evening .lit{opacity:var(--face)}.lit path{animation:trace 2.25s ease forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+#fx,.linebox{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+#fx i,#fx .aside{position:absolute;font-style:normal;pointer-events:none}
+#fx .aside{font:clamp(21px,2.3vw,40px)/1.04 Hand,cursive;white-space:nowrap;transform:translate(-50%,-100%) rotate(-5deg);color:var(--ink);background:var(--paper);padding:.12em .46em;border-radius:40px;box-shadow:0 4px 18px #4f2f140c}
+#fx i{font:24px Hand;color:var(--red);white-space:nowrap}
+#fx i svg{width:1em;height:1em}
+.linebox{z-index:5}
+.linebox>svg{width:100%;height:100%}.linebox path{stroke:#c44022;stroke-width:2;fill:none;stroke-linecap:round}
+.yarn{position:absolute;left:0;top:0;width:clamp(40px,4vw,65px);pointer-events:auto;cursor:grab;touch-action:none;filter:drop-shadow(0 5px 4px #3f160a42);border-radius:50%}
+.yarn svg{display:block;width:100%}.yarn path{stroke:#ffb18b}
+#souvenir{position:fixed;width:min(94vw,500px);border:none;border-radius:24px;background:#fff9ec;text-align:center;padding:45px 17px 20px;color:#2b231f;box-shadow:0 16px 90px #1d0b0436}
+#souvenir::backdrop{background:#1d191680;backdrop-filter:blur(6px)}
+#souvenir canvas{display:block;width:100%;border-radius:15px}
+#souvenir button{position:absolute;right:20px;top:2px;font-size:30px}
+#souvenir a{display:inline-block;background:#33281e;color:white;padding:11px 25px;border-radius:32px;margin-top:17px}
+@media(max-width:960px){
+ .playing .foot{bottom:auto;top:10svh;z-index:3;justify-content:flex-end;right:5vw;pointer-events:none}.playing .playgroup{pointer-events:auto}.playing .local,.playing .play{display:none}
+ .playgroup{gap:1.05em}.prompt{white-space:normal;max-width:90vw;font-size:13px}
+ .dock{gap:1px;padding:4px}.dock button{width:min(13.3vw,59px);font-size:11px}.dock .exit{width:min(8vw,35px)}
+ .dock button svg{width:21px;height:21px}.dock b{font-size:15px}
+ .skycat{right:2%;top:32%;width:25%}.toy>span{left:-18%;top:-14%}
+ .playing .scribble{opacity:0}
+}
+@media(max-width:415px){.playgroup{gap:.8em}.foot .play{gap:.25em}.sound span:first-child{margin-right:1px}.foot{font-size:11px}}
+@media(max-width:347px){.foot time{display:none}.dock b{font-size:13px}}
+@media(max-height:740px){
+ .dock button{min-height:43px;font-size:10px}.dock button svg{width:18px;height:18px}.dock b{line-height:18px}
+ .octave button{height:32px}.prompt{font-size:12px;padding:4px 10px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #club{left:auto;right:1.5%;transform:none;bottom:4%;max-width:47%}
+ .dock button{min-height:39px;width:5.9vw;font-size:10px}.dock .exit{width:24px}.dock b{font-size:12px}.prompt{max-width:44vw}
+}
+@media(prefers-reduced-motion:reduce){.skycat path{stroke-dashoffset:0}}
+/* Leave the physical keyboard clear of the music controls. */
+@media(min-aspect-ratio:4/5) and (min-height:521px){
+ :root.playing{--stage:min(106svh,80vw);--cy:56.7svh}
+ .playing .intro{top:9svh;scale:.88}
+ .playing .scribble{display:none}
+}
+@media(max-aspect-ratio:4/5) and (max-height:775px){
+ :root.playing{--cy:55.7svh;--stage:min(79svh,148vw)}
+ .playing .intro{top:15.3svh}
+}
+@media(max-height:845px) and (min-aspect-ratio:4/5){
+ .dock{padding:4px}.dock button{min-height:43px}.dock button svg{height:18px;width:18px}.dock b{line-height:18px}
+ .prompt{padding:4px 12px;margin-bottom:5px}.octave{margin-top:8px;padding:4px}.octave button{height:32px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #club{bottom:4%;right:2%;max-width:28vw}
+ .dock,.octave{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+ .dock .exit{position:absolute;top:-2px;right:-8px;transform:translateY(-100%);background:#fff9ea;min-height:22px;width:22px;font-size:20px}
+ .dock button{width:100%;min-width:5.9vw}.prompt{max-width:22vw;margin-right:16px;font-size:10px}
+ .octave{grid-template-columns:repeat(4,1fr)}.octave button{height:25px}
+ .playing .foot{top:14svh}
+ .playing .intro{scale:.86}
+}
+@media(max-width:420px){.dock button[data-play].stamped:after{right:1px;top:0}}
+.skycat .spark{stroke:none}
+/* Keep the ears clear of the role links on shallow screens. */
+@media (min-aspect-ratio: 29/20) {
+ :root:not(.playing) .intro {translate:0 clamp(-16px,-1.55svh,-12px)}
+}
+@media (orientation:landscape) and (max-height:540px) {
+ :root:not(.playing) .intro {translate:0 -12px}
+}
